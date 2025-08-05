@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAF Model Empire</title>
+  <meta name="description" content="NAF Model Empire - Rwanda’s premier modeling agency." />
+  <meta name="keywords" content="Modeling, Fashion, Rwanda, NAF Model Empire" />
+  <meta name="author" content="NAF Model Empire" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #010a1a;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Glowing Navbar */
+    .navbar {
+      background: linear-gradient(to right, #001f3f, #003366);
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 191, 255, 0.4);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff;
+    }
+    .logo span {
+      color: #00bfff;
+      font-weight: lighter;
+      text-shadow: 0 0 8px #00bfff, 0 0 16px #00bfff;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 0;
+    }
+    .nav-links li a {
+      position: relative;
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 12px 20px;
+      text-transform: uppercase;
+      border-radius: 12px;
+      transition: 0.3s ease;
+      font-weight: bold;
+      border: 2px solid transparent;
+      background: #001f3f;
+      box-shadow: 0 0 8px #00bfff33;
+    }
+    .nav-links li a::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      background: linear-gradient(45deg, #00bfff, #ff69b4, #00bfff, #ff69b4);
+      background-size: 400% 400%;
+      border-radius: 18px;
+      z-index: -2;
+      filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      animation: glow-border 4s linear infinite;
+    }
+    .nav-links li a:hover::before { opacity: 1; }
+    .nav-links li a:hover {
+      color: #ff69b4;
+      box-shadow: 0 0 15px #00bfff, 0 0 25px #ff69b4;
+      border: 2px solid #00bfff;
+    }
+
+    @keyframes glow-border {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav-links {
+        flex-direction: row;
+        gap: 10px;
+      }
+      .nav-links li a {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+      }
+      .nav-links li a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* Slideshow */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+    .slideshow {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .slideshow div {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    .slideshow div.active { opacity: 1; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+    .slogan {
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px #00bfff, 0 0 20px #ff69b4, 0 0 30px #00bfff;
+      background: linear-gradient(45deg, #00bfff, #ff69b4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: glow-text 3s ease-in-out infinite;
+      display: block;
+    }
+    .hero-content {
+      display: none;
+    }
+    .hero-content.active {
+      display: block;
+    }
+    .slogan.hidden {
+      display: none;
+    }
+    @keyframes glow-text {
+      0% { text-shadow: 0 0 10px #00bfff, 0 0 20px #ff69b4; }
+      50% { text-shadow: 0 0 20px #00bfff, 0 0 30px #ff69b4; }
+      100% { text-shadow: 0 0 10px #00bfff, 0 0 20px #ff69b4; }
+    }
+    @media (max-width: 768px) {
+      .slogan {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+      }
+      .hero-content h2 {
+        font-size: 1.5rem;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
+
+    /* Model Card */
+    .model-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .model-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 4rem 1rem;
+    }
+    .section:nth-child(odd) {
+      background-color: #021b36;
+    }
+    .section:nth-child(even) {
+      background-color: #010a1a;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, #001f3f, #003366);
+      box-shadow: 0 -4px 12px rgba(0, 191, 255, 0.4);
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Slideshow logic
+      const images = [
+        'url("REPLACE_WITH_URL_FOR_naf_model.png")', // Replace with hosted URL for naf model.png
+        'url("REPLACE_WITH_URL_FOR_feza_naf_model.jpg")' // Replace with hosted URL for feza naf model.jpg
+      ];
+      let currentImageIndex = 0;
+      const slideshowDivs = document.querySelectorAll('.slideshow div');
+
+      function changeBackground() {
+        slideshowDivs[currentImageIndex].classList.remove('active');
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        slideshowDivs[currentImageIndex].classList.add('active');
+      }
+
+      // Initialize first image
+      slideshowDivs[0].classList.add('active');
+      // Change image every 5 seconds
+      setInterval(changeBackground, 5000);
+
+      // Hero text toggle
+      const homeLink = document.querySelector('a[href="#home"]');
+      const slogan = document.querySelector('.slogan');
+      const heroContent = document.querySelector('.hero-content');
+
+      homeLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        slogan.classList.toggle('hidden');
+        heroContent.classList.toggle('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Reset to slogan when other nav links are clicked
+      const otherLinks = document.querySelectorAll('.nav-links a:not([href="#home"])');
+      otherLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          slogan.classList.remove('hidden');
+          heroContent.classList.remove('active');
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <!-- Top Contact Bar -->
+  <div class="bg-gray-800 text-white text-sm py-3 px-6 flex justify-between items-center">
+    <div>
+      <span class="mr-4"><i class="fas fa-phone-alt mr-1"></i>+20 784731957</span>
+      <span><i class="fas fa-clock mr-1"></i>Mon–Sat: 8 AM - 8 PM</span>
+    </div>
+    <div class="space-x-3">
+      <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">NAF <span>MODEL EMPIRE</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#models">Our Models</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Slideshow -->
+  <header class="hero" id="home">
+    <div class="slideshow">
+      <div style="background-image: url('fiama-nad-model.png');" class="active"></div>
+      <div style="background-image: url('feza-naf-model.jpg');"></div>
+    </div>
+    <div class="hero-text container mx-auto px-4">
+      <h1 class="slogan animate-fadeIn" style="animation-delay: 0.4s;">
+        Where Fashion Meets Power - Unleash Your Inner Star
+      </h1>
+      <div class="hero-content">
+        <h2 class="text-2xl md:text-3xl font-light mb-4 animate-fadeIn" style="animation-delay: 0.2s;">Welcome to</h2>
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn" style="animation-delay: 0.4s;">NAF Model Empire</h1>
+        <p class="text-lg md:text-xl max-w-2xl mx-auto animate-fadeIn" style="animation-delay: 0.6s;">
+          We are NAF Model Empire — empowering talent through fashion. We connect models to global opportunities, organize prestigious fashion shows, and turn potential into performance.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="section py-16 px-4" id="about">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-purple-300">About Us</h2>
+      <p class="text-lg max-w-3xl mx-auto leading-relaxed">
+        NAF Model Empire is a leading modeling agency based in Rwanda. We specialize in discovering and developing modeling talent, preparing them for international exposure in fashion, commercial, and runway modeling.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Models Section -->
+  <section class="section py-16 px-4" id="models">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-purple-300">Our Models</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
+        <div class="model-card bg-white text-gray-800 p-6 rounded-lg shadow-lg">
+          <h3 class="font-semibold text-lg">Model 1</h3>
+          <p>Height: 5'9"</p>
+        </div>
+        <div class="model-card bg-white text-gray-800 p-6 rounded-lg shadow-lg">
+          <h3 class="font-semibold text-lg">Model 2</h3>
+          <p>Height: 6'0"</p>
+        </div>
+        <div class="model-card bg-white text-gray-800 p-6 rounded-lg shadow-lg">
+          <h3 class="font-semibold text-lg">Model 3</h3>
+          <p>Height: 5'8"</p>
+        </div>
+        <div class="model-card bg-white text-gray-800 p-6 rounded-lg shadow-lg">
+          <h3 class="font-semibold text-lg">Model 4</h3>
+          <p>Height: 5'11"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="section py-16 px-4" id="events">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-purple-300">Our Events</h2>
+      <p class="text-lg mb-2"><strong>Past Highlights:</strong> Rimba Fashion Show</p>
+      <p class="text-lg"><strong>Upcoming:</strong> Agaciro Fashion Gala</p>
+    </div>
+  </section>
+
+  <!-- Instagram Featured Image -->
+  <section class="section py-16 px-4">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-purple-300">Featured on Instagram</h2>
+      <img src="fiama-nad-model.png" alt="NAF Instagram Highlight" class="max-w-full md:max-w-3xl mx-auto rounded-xl shadow-2xl">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section py-16 px-4" id="contact">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-purple-300">Contact Us</h2>
+      <p class="text-lg">Email us at: <a href="mailto:info@nafmodels.com" class="text-purple-400 hover:text-purple-600">info@nafmodels.com</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 text-center">
+    <div class="container mx-auto">
+      <p>&copy; 2025 NAF Model Empire. All rights reserved.</p>
+      <p class="mt-2"><i class="fas fa-phone-alt mr-1"></i>+20 784731957 | <i class="fas fa-envelope mr-1"></i>info@nafmodels.com</p>
+      <p><i class="fas fa-map-marker-alt mr-1"></i>Kigali, Rwanda</p>
+      <div class="mt-4 space-x-4">
+        <span>Follow us on:</span>
+        <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
